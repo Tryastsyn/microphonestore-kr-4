@@ -175,7 +175,7 @@ function setupOrderForm() {
         const phoneDigits = phone.value.replace(/\D/g, "");
         const validPhoneDigits = /^(?:7|8)?\d{10}$/.test(phoneDigits);
         const validPhone = validPhoneDigits && /^[+\d\s().-]+$/.test(phone.value);
-        phone.setCustomValidity(phone.value && !validPhone ? "Укажите телефон в формате +7 (900) 000-00-00." : "");
+        phone.setCustomValidity(phone.value && !validPhone ? "Укажите телефон в формате +7 (900) 785-00-00." : "");
 
         form.classList.add("was-validated");
         if (!form.checkValidity()) {
@@ -185,7 +185,7 @@ function setupOrderForm() {
 
         dialog.close();
         notice.hidden = false;
-        noticeTimer = setTimeout(hideNotice, 8000);
+        noticeTimer = setTimeout(hideNotice, 8785);
     });
     form.querySelector("[type='submit']").disabled = false;
 }
