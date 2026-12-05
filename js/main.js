@@ -242,9 +242,78 @@ function setupHomeStats() {
     counter.observe(stats);
 }
 
+function setupPhraseRotation() {
+    const rotators = document.querySelectorAll("[data-phrase-rotator]");
+    if (!rotators.length || !("IntersectionObserver" in window)) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    for (const rotator of rotators) {
+        const phrases = [...rotator.children];
+        if (phrases.length < 2) continue;
+
+        let active = 0;
+        let inView = false;
+        let timer;
+
+        function syncTimer() {
+            clearInterval(timer);
+            if (!inView || document.hidden || reducedMotion.matches) return;
+            timer = setInterval(() => {
+                phrases[active].removeAttribute("data-current-phrase");
+                active = (active + 1) % phrases.length;
+                phrases[active].setAttribute("data-current-phrase", "");
+                rotator.classList.add("is-rotating");
+            }, 4500);
+        }
+
+        new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting;
+            syncTimer();
+        }).observe(rotator);
+        reducedMotion.addEventListener("change", syncTimer);
+        document.addEventListener("visibilitychange", syncTimer);
+    }
+}
+
+function setupScrollReveal() {
+    if (!("IntersectionObserver" in window)) return;
+
+    const blocks = document.querySelectorAll(
+        ".screen-layout > .screen-section > :not(nav, .products-grid), " +
+        "main > .page-intro, main .product-card, main .saved-products, main .cart-summary, #profile-form"
+    );
+    const offscreen = new WeakSet();
+    const reveal = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting }
+            of entries) {
+            if (isIntersecting && offscreen.delete(target)) {
+                target.classList.add("scroll-reveal");
+            }
+        }
+    });
+
+    // Leave room for the 20px lift so it cannot reset a reveal at the viewport edge.
+    const reset = new IntersectionObserver((entries) => {
+        for (const { target, isIntersecting, boundingClientRect }
+            of entries) {
+            if (isIntersecting) continue;
+            target.classList.remove("scroll-reveal");
+            if (boundingClientRect.height > 0) offscreen.add(target);
+            else offscreen.delete(target);
+        }
+    }, { rootMargin: "24px 0px" });
+
+    for (const block of blocks) {
+        reset.observe(block);
+        reveal.observe(block);
+    }
+}
+
 setupSiteHeader();
 setupDisclosures();
 setupGuideTabs();
 setupCatalog();
 setupOrderForm();
 setupHomeStats();
+setupPhraseRotation();
+setupScrollReveal();

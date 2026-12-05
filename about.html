@@ -4,11 +4,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="О проекте MicrophoneStore, учебном интернет-магазине микрофонов и аудиотехники.">
-    <meta name="theme-color" content="#202940">
+    <meta name="theme-color" content="#fdf8fa">
+    <script src="js/theme.js"></script>
+    <meta name="description" content="О компании MicrophoneStore, интернет-магазине микрофонов и аудиотехники.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="О компании — MicrophoneStore">
-    <meta property="og:description" content="О проекте MicrophoneStore, учебном интернет-магазине микрофонов и аудиотехники.">
+    <meta property="og:description" content="О компании MicrophoneStore, интернет-магазине микрофонов и аудиотехники.">
     <title>О компании — MicrophoneStore</title>
     <link rel="icon" href="images/favicon.png?v=lucide" type="image/png">
     <link rel="stylesheet" href="css/layout.css">
@@ -43,6 +44,7 @@
             <i class="icon icon-bag" aria-hidden="true"></i>Оставить заявку
           </button>
                 </div>
+                <button class="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Переключить тему" data-theme-toggle hidden><span aria-hidden="true"></span></button>
             </div>
         </nav>
     </header>
@@ -86,7 +88,7 @@
                 <div class="row g-4 align-items-center">
                     <div class="col-lg-7">
                         <h1 id="page-title">О компании</h1>
-                        <p>MicrophoneStore — учебный интернет-магазин микрофонов для подкастов, стримов и домашней записи. Здесь можно сравнить модели, рассчитать доставку и попробовать оформить заказ.</p>
+                        <p>MicrophoneStore — интернет-магазин микрофонов для подкастов, стримов и домашней записи. Здесь можно сравнить модели, рассчитать доставку и оформить заказ.</p>
                         <div class="d-flex flex-wrap gap-2 mt-4">
                             <a class="btn btn-light" href="catalog.html">Перейти в каталог</a>
                             <a class="btn btn-outline-light" href="#about-choice">Как выбрать микрофон</a>
@@ -214,10 +216,10 @@
                 <div class="col-lg-5">
                     <div class="help-panel h-100 d-flex flex-column justify-content-center align-items-start">
                         <h3>Что проверить перед заявкой</h3>
-                        <p>Сверьте цену модели, стоимость доставки и способ оплаты. Для учебной заявки используйте тестовые данные.</p>
+                        <p>Сверьте цену модели, стоимость доставки и способ оплаты.</p>
                         <div class="d-flex flex-wrap gap-2">
                             <a class="btn btn-outline-primary" href="delivery.html#delivery-calculator">Рассчитать доставку</a>
-                            <button class="btn btn-primary" type="button" data-order>Попробовать форму</button>
+                            <button class="btn btn-primary" type="button" data-order>Открыть форму заявки</button>
                         </div>
                     </div>
                 </div>
@@ -248,14 +250,6 @@
                         <p>В форме можно выбрать тему обращения, добавить вопрос и указать удобную дату связи.</p>
                     </article>
                 </div>
-            </div>
-
-            <div class="promo-panel mt-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
-                <div>
-                    <h3 class="text-white" id="study-title">Учебный проект</h3>
-                    <p class="mb-0">Сайт создан для курса «Фронтенд и бэкенд разработка». Каталог, тарифы и форма заявки показывают, как устроена витрина интернет-магазина.</p>
-                </div>
-                <a class="btn btn-light" href="contacts.html#feedback">Открыть контакты</a>
             </div>
         </section>
     </main>

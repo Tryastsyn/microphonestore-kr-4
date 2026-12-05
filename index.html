@@ -4,8 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fdf8fa">
+    <script src="js/theme.js"></script>
     <meta name="description" content="Каталог микрофонов для подкастов, стримов и записи. Цены, акции, условия доставки и форма заявки MicrophoneStore.">
-    <meta name="theme-color" content="#202940">
     <meta property="og:type" content="website">
     <meta property="og:title" content="MicrophoneStore — микрофоны для записи, подкастов и стримов">
     <meta property="og:description" content="Каталог микрофонов для подкастов, стримов и записи. Цены, акции, условия доставки и форма заявки MicrophoneStore.">
@@ -45,6 +46,7 @@
                     </ul>
                     <div class="pt-3 pt-xl-0"><button class="btn btn-primary" type="button" data-order><i class="icon icon-bag" aria-hidden="true"></i>Оставить заявку</button></div>
                 </div>
+                <button class="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Переключить тему" data-theme-toggle hidden><span aria-hidden="true"></span></button>
             </div>
         </nav>
     </header>
@@ -84,7 +86,15 @@
                 </picture>
                 <div class="hero__body">
                     <span class="hero__category"><i class="icon icon-mic" aria-hidden="true"></i>Микрофоны и аудиотехника</span>
-                    <h1 class="hero__title" id="hero-title">Чёткий звук <span class="d-block">для ваших идей.</span></h1>
+                    <h1 class="hero__title" id="hero-title">
+                        Чёткий звук
+                        <span class="rotating-phrase" data-phrase-rotator>
+              <span class="rotating-phrase__item" data-current-phrase>для ваших идей.</span>
+                        <span class="rotating-phrase__item">для подкастов.</span>
+                        <span class="rotating-phrase__item">для стримов.</span>
+                        <span class="rotating-phrase__item">для домашней студии.</span>
+                        </span>
+                    </h1>
                     <p class="hero__description">Микрофоны для подкастов, стримов и записи. Найдите модель под свои задачи.</p>
                     <div class="hero__actions d-flex flex-wrap gap-2 gap-sm-3">
                         <a class="btn btn-primary" href="catalog.html">Перейти в каталог</a>
@@ -124,13 +134,19 @@
             </div>
             <div class="row products-grid row-cols-2 row-cols-lg-4 g-3 g-xl-4">
                 <div class="col" id="product-4" data-price="2500" data-popular>
-                    <article class="card product-card h-100">
+                    <article class="card product-card">
                         <div class="product-card__media">
                             <img class="product-card__image" src="images/product-4.webp" alt="Микрофон FIFINE K669B" loading="lazy" decoding="async">
                         </div>
                         <div class="card-body">
                             <h3 class="product-card__title">FIFINE K669B</h3>
                             <p class="product-card__description">USB-микрофон на настольной треноге.</p>
+                            <div class="product-card__specs">
+                                <ul>
+                                    <li>Кардиоидная направленность</li>
+                                    <li>Регулятор громкости</li>
+                                </ul>
+                            </div>
                             <p class="product-card__price">
                                 <span>2 500 ₽</span>
                             </p>
@@ -139,7 +155,7 @@
                     </article>
                 </div>
                 <div class="col" id="product-5" data-price="2550" data-discount data-popular>
-                    <article class="card product-card h-100">
+                    <article class="card product-card">
                         <div class="product-card__media">
                             <img class="product-card__image" src="images/product-5.webp" alt="Микрофон FIFINE AmpliGame AM8" loading="lazy" decoding="async">
                             <span class="badge rounded-pill product-card__badge"><span class="visually-hidden">Скидка </span>−15%</span>
@@ -147,6 +163,12 @@
                         <div class="card-body">
                             <h3 class="product-card__title">FIFINE AmpliGame AM8</h3>
                             <p class="product-card__description">Динамический микрофон с USB и XLR.</p>
+                            <div class="product-card__specs">
+                                <ul>
+                                    <li>Кардиоидная направленность</li>
+                                    <li>Резьба 3/8″ и 5/8″</li>
+                                </ul>
+                            </div>
                             <p class="product-card__price">
                                 <span>2 550 ₽</span>
                                 <s class="product-card__old-price"><span class="visually-hidden">Прежняя цена </span>3 000 ₽</s>
@@ -156,13 +178,19 @@
                     </article>
                 </div>
                 <div class="col" id="product-6" data-price="3500" data-popular>
-                    <article class="card product-card h-100">
+                    <article class="card product-card">
                         <div class="product-card__media">
                             <img class="product-card__image" src="images/product-6.webp" alt="Микрофон FIFINE K688" loading="lazy" decoding="async">
                         </div>
                         <div class="card-body">
                             <h3 class="product-card__title">FIFINE K688</h3>
                             <p class="product-card__description">Динамический USB/XLR-микрофон для подкастов.</p>
+                            <div class="product-card__specs">
+                                <ul>
+                                    <li>Выход 3,5 мм для наушников (USB)</li>
+                                    <li>Регулятор усиления (USB)</li>
+                                </ul>
+                            </div>
                             <p class="product-card__price">
                                 <span>3 500 ₽</span>
                             </p>
@@ -171,7 +199,7 @@
                     </article>
                 </div>
                 <div class="col" id="product-7" data-price="3200" data-discount data-popular>
-                    <article class="card product-card h-100">
+                    <article class="card product-card">
                         <div class="product-card__media">
                             <img class="product-card__image" src="images/product-7.webp" alt="Микрофон FIFINE AmpliGame A6V" loading="lazy" decoding="async">
                             <span class="badge rounded-pill product-card__badge"><span class="visually-hidden">Скидка </span>−20%</span>
@@ -179,6 +207,12 @@
                         <div class="card-body">
                             <h3 class="product-card__title">FIFINE AmpliGame A6V</h3>
                             <p class="product-card__description">USB-микрофон с RGB-подсветкой и поп-фильтром.</p>
+                            <div class="product-card__specs">
+                                <ul>
+                                    <li>Сенсорное отключение звука</li>
+                                    <li>Регулятор усиления</li>
+                                </ul>
+                            </div>
                             <p class="product-card__price">
                                 <span>3 200 ₽</span>
                                 <s class="product-card__old-price"><span class="visually-hidden">Прежняя цена </span>4 000 ₽</s>
@@ -273,7 +307,12 @@
                         <span>MicrophoneStore</span>
                     </a>
                     <p class="home-footer__lead">Найдите микрофон под свой формат записи.</p>
-                    <p class="home-footer__description">Сравните модели для подкастов, стримов и домашней студии.</p>
+                    <p class="home-footer__description rotating-phrase" data-phrase-rotator>
+                        <span class="rotating-phrase__item" data-current-phrase>Сравните модели для подкастов, стримов и домашней студии.</span>
+                        <span class="rotating-phrase__item">Подберите микрофон для записи подкастов.</span>
+                        <span class="rotating-phrase__item">Найдите модель для стримов и прямых эфиров.</span>
+                        <span class="rotating-phrase__item">Выберите микрофон для домашней студии.</span>
+                    </p>
                 </div>
 
                 <div class="col-lg-8">

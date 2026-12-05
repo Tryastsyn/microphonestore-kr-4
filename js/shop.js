@@ -6,8 +6,10 @@
     const cartBadge = document.querySelector("[data-cart-count]");
     const cartLink = cartBadge && cartBadge.closest("a");
     const favoriteButtons = new Map();
+    const catalog = document.getElementById("catalog-grid");
     const price = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", maximumFractionDigits: 0 });
     const key = name => "shopproject." + name;
+    let comparePrompt;
 
     function read(name, fallback) {
         try {
@@ -76,6 +78,41 @@
         }
     }
 
+    function closeComparePrompt(restoreFocus = false) {
+        if (!comparePrompt) return;
+        const anchor = comparePrompt.previousElementSibling;
+        comparePrompt.remove();
+        comparePrompt = null;
+        if (restoreFocus && anchor) anchor.focus();
+    }
+
+    function showComparePrompt(anchor, count) {
+        closeComparePrompt();
+        if (count < 2) return;
+
+        const prompt = node("div", "compare-prompt");
+        const link = node("a", "shop-link", "Сравнить (" + count + ")");
+        link.href = "compare.html";
+        const close = node("button", "btn-close");
+        close.type = "button";
+        close.setAttribute("aria-label", "Закрыть подсказку сравнения");
+        close.addEventListener("click", () => closeComparePrompt(true));
+        prompt.append(link, close);
+        anchor.after(prompt);
+        comparePrompt = prompt;
+    }
+
+    if (catalog) {
+        document.addEventListener("click", (event) => {
+            if (comparePrompt && !comparePrompt.parentElement.contains(event.target)) closeComparePrompt();
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && comparePrompt) {
+                closeComparePrompt(comparePrompt.contains(document.activeElement));
+            }
+        });
+    }
+
     for (const card of document.querySelectorAll("#catalog-grid > [data-price]")) {
         const photo = card.querySelector(".product-card__image");
         const product = {
@@ -90,12 +127,17 @@
             const next = exists ? entries.filter(item => item.id !== product.id) : [...entries, product];
             if (save("favorites", next, exists ? "Товар убран из избранного." : "Товар добавлен в избранное.")) {
                 updateFavoriteButtons();
+                showComparePrompt(favorite, next.length);
+                if (status && comparePrompt) status.textContent += " Доступно сравнение.";
             }
         });
         favorite.setAttribute("aria-label", "Избранное — " + product.name);
+        favorite.classList.add("w-100");
         favoriteButtons.set(product.id, favorite);
+        const favoriteGroup = node("div", "catalog-favorite");
+        favoriteGroup.append(favorite);
         const actions = node("div", "d-grid w-100 gap-2 mt-2");
-        actions.append(favorite, button("В корзину", () => addToCart(product)));
+        actions.append(favoriteGroup, button("В корзину", () => addToCart(product)));
         card.querySelector(".card-body").append(actions);
     }
 
@@ -109,10 +151,7 @@
         }
     }
 
-    function savedProductLink(item, inCart) {
-        const link = node("a", "saved-product__link");
-        link.href = "catalog.html#" + item.id;
-
+    function savedProductMedia(item) {
         const media = node("div", "saved-product__media");
         const image = node("img", "saved-product__image");
         const placeholder = node("i", "icon icon-mic saved-product__placeholder");
@@ -128,12 +167,17 @@
         const hasLocalPhoto = typeof item.image === "string" && /^images\/[\w.-]+\.(?:avif|webp|png|jpe?g)$/i.test(item.image);
         image.src = hasLocalPhoto ? item.image : "images/" + item.id + ".webp";
         media.append(image, placeholder);
+        return media;
+    }
 
+    function savedProductLink(item, inCart) {
+        const link = node("a", "saved-product__link");
+        link.href = "catalog.html#" + item.id;
         const details = node("div", "saved-product__details");
         const amount = node("p", "saved-product__price", price.format(item.price));
         if (inCart) amount.append(node("small", "saved-product__unit", " за шт."));
         details.append(node("h2", "saved-product__title", item.name), amount);
-        link.append(media, details);
+        link.append(savedProductMedia(item), details);
         return link;
     }
 
@@ -213,6 +257,151 @@
         }
     }
 
+    function setupComparison() {
+        const section = document.querySelector("[data-compare-section]");
+        if (!section) return;
+
+        const data = JSON.parse(document.getElementById("compare-product-data").textContent);
+        const emptyState = section.querySelector("[data-compare-empty]");
+        const ready = section.querySelector("[data-compare-ready]");
+        const options = section.querySelector("[data-compare-options]");
+        const insufficient = section.querySelector("[data-compare-insufficient]");
+        const results = section.querySelector("[data-compare-results]");
+        const table = section.querySelector("[data-compare-table]");
+        const excluded = new Set();
+        const groups = [
+            ["compare-prices", "Цена и назначение", "Если для записи нужен отдельный интерфейс или кронштейн, учтите их стоимость при сравнении.", [
+                ["Цена", "currentPrice"],
+                ["Цена до скидки", "originalPrice"],
+                ["Экономия", "saving"],
+                ["Для каких задач", "use"],
+                ["Описание", "description"],
+            ]],
+            ["compare-sound", "Параметры звука", "Направленность показывает, с каких сторон микрофон принимает звук. Максимальное звуковое давление помогает оценить, для каких громких источников он подходит.", [
+                ["Тип капсюля", "type"],
+                ["Направленность", "pattern"],
+                ["Частотный диапазон", "response"],
+                ["Отношение сигнал/шум", "snr"],
+                ["Макс. звуковое давление", "maxSpl"],
+                ["Формат записи по USB", "usbFormat"],
+            ]],
+            ["compare-connection", "Подключение", "Проверьте, как микрофон подключается к вашему устройству и можно ли слушать себя во время записи.", [
+                ["Разъёмы", "connection"],
+                ["Как подключить", "setup"],
+                ["Питание по USB", "power"],
+                ["Выход для наушников", "headphones"],
+                ["Мониторинг", "monitoring"],
+            ]],
+            ["compare-equipment", "Управление и оснащение", "У моделей с USB и XLR проверьте, в каком режиме доступны регуляторы, подсветка и выход для наушников.", [
+                ["Отключение звука", "mute"],
+                ["Уровень микрофона", "gain"],
+                ["Громкость наушников", "headphoneGain"],
+                ["Подсветка", "lighting"],
+                ["Крепление", "mount"],
+                ["Комплектация", "kit"],
+                ["Особенности", "highlights"],
+                ["Источник данных", "source"],
+            ]],
+        ];
+        let favorites = [];
+
+        function renderTable() {
+            const selected = favorites.filter(item => !excluded.has(item.id));
+            insufficient.hidden = selected.length >= 2;
+            results.hidden = selected.length < 2;
+            table.tHead.replaceChildren();
+            for (const body of Array.from(table.tBodies)) body.remove();
+            if (selected.length < 2) return;
+
+            const columns = selected.map((item) => {
+                const details = data[item.id] || {};
+                const current = typeof details.price === "number" ? details.price : item.price;
+                const saving = details.previousPrice > current ? details.previousPrice - current : 0;
+                return {
+                    ...details,
+                    currentPrice: price.format(current),
+                    originalPrice: saving ? price.format(details.previousPrice) : "",
+                    saving: saving ? price.format(saving) : "",
+                    highlights: details.features ? details.features.join(" · ") : "",
+                };
+            });
+            const header = node("tr", "");
+            const heading = node("th", "", "Модель");
+            heading.scope = "col";
+            header.append(heading);
+            for (const item of selected) {
+                const cell = node("th", "");
+                const link = node("a", "compare-product");
+                cell.scope = "col";
+                link.href = "catalog.html#" + item.id;
+                link.append(savedProductMedia(item), node("span", "", item.name));
+                cell.append(link);
+                header.append(cell);
+            }
+            table.tHead.append(header);
+
+            for (const [id, title, description, rows] of groups) {
+                const body = table.createTBody();
+                const groupRow = node("tr", "compare-group");
+                groupRow.id = id;
+                const groupTitle = node("th", "", title);
+                groupTitle.scope = "rowgroup";
+                groupTitle.colSpan = selected.length + 1;
+                groupTitle.append(node("span", "compare-group__description", description));
+                groupRow.append(groupTitle);
+                body.append(groupRow);
+
+                for (const [label, key] of rows) {
+                    if (key !== "type" && key !== "connection" && !columns.some(column => column[key])) continue;
+                    const row = node("tr", "");
+                    const field = node("th", "", label);
+                    field.scope = "row";
+                    row.append(field);
+                    for (const column of columns) {
+                        const value = column[key];
+                        const cell = node("td", key === "currentPrice" ? "compare-price" : "");
+                        if (key === "source" && value) {
+                            const link = node("a", "shop-link", "Производитель");
+                            link.href = value;
+                            cell.append(link);
+                        } else {
+                            cell.textContent = value || (key === "originalPrice" || key === "saving" ? "Без скидки" : "Не указано");
+                        }
+                        row.append(cell);
+                    }
+                    body.append(row);
+                }
+            }
+        }
+
+        return () => {
+            favorites = [...new Map(items("favorites").map(item => [item.id, item])).values()];
+            emptyState.hidden = favorites.length >= 2;
+            ready.hidden = favorites.length < 2;
+            for (const id of excluded) {
+                if (!favorites.some(item => item.id === id)) excluded.delete(id);
+            }
+            options.replaceChildren();
+            if (favorites.length < 2) return;
+
+            for (const item of favorites) {
+                const label = node("label", "compare-option");
+                const input = node("input", "");
+                input.type = "checkbox";
+                input.checked = !excluded.has(item.id);
+                input.addEventListener("change", () => {
+                    if (input.checked) excluded.delete(item.id);
+                    else excluded.add(item.id);
+                    renderTable();
+                });
+                label.append(input, node("span", "", item.name));
+                options.append(label);
+            }
+            renderTable();
+        };
+    }
+
+    const renderComparison = setupComparison();
     const profile = document.getElementById("profile-form");
     if (profile) {
         const name = document.getElementById("profile-name");
@@ -231,10 +420,15 @@
         updateFavoriteButtons();
         renderList();
         updateCart(items("cart"));
+        if (renderComparison) renderComparison();
     }
 
-    window.addEventListener("pageshow", refresh);
+    window.addEventListener("pageshow", () => {
+        closeComparePrompt();
+        refresh();
+    });
     window.addEventListener("storage", event => {
+        if (event.key === key("favorites") || event.key === null) closeComparePrompt();
         if (event.key === key("cart") || event.key === key("favorites") || event.key === null) refresh();
     });
     refresh();
