@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
   <script src="js/shop.js" defer></script>
+  <script src="vendor/react/react-runtime.js" defer></script>
+  <script src="js/theme-toggle.bundle.js" defer></script>
+  <script src="js/favorites-page.bundle.js" defer></script>
 </head>
 <body class="storefront" id="top">
   <header class="site-header">
@@ -24,7 +27,7 @@
           <li class="nav-item"><a class="nav-link" href="compare.html">Сравнение</a></li>
           <li class="nav-item"><a class="nav-link" href="account.html">Личный кабинет</a></li>
         </ul>
-        <button class="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Переключить тему" data-theme-toggle hidden><span aria-hidden="true"></span></button>
+        <span class="theme-toggle-root" data-theme-root></span>
       </div>
     </nav>
   </header>
@@ -56,11 +59,19 @@
     </a>
   </nav>
   <main class="container shop-content">
+    <nav aria-label="Хлебные крошки">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+        <li class="breadcrumb-item"><a href="account.html">Личный кабинет</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Избранное</li>
+      </ol>
+    </nav>
     <section class="page-intro mb-4">
       <h1>Избранное</h1>
     </section>
-    <p data-shop-empty class="saved-products__empty">Здесь появятся сохранённые микрофоны. <a class="shop-link" href="catalog.html">Перейти в каталог</a></p>
-    <ul class="saved-products saved-products--favorites" data-shop-list="favorites" hidden></ul>
+    <div id="favorites-root">
+      <p class="saved-products__empty">Здесь появятся сохранённые микрофоны. <a class="shop-link" href="catalog.html">Перейти в каталог</a></p>
+    </div>
     <p class="mt-3 mb-0" role="status" data-shop-status></p>
   </main>
   <footer class="site-footer" id="contacts">
@@ -100,7 +111,7 @@
                   </li>
                   <li>
                     <i class="icon icon-telephone site-footer__contact-icon" aria-hidden="true"></i>
-                    <a href="tel:+74957856842">+7 (495) 785-68-42</a>
+                    <a href="tel:+74950006842">+7 (495) 000-68-42</a>
                   </li>
                   <li>
                     <i class="icon icon-clock site-footer__contact-icon" aria-hidden="true"></i>

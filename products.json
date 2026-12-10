@@ -1,7 +1,7 @@
 {
   "product-1": {
     "name": "Микрофон с RGB-подсветкой",
-    "price": 1785,
+    "price": 1000,
     "discount": 0,
     "inStock": true
   },
@@ -13,7 +13,7 @@
   },
   "product-3": {
     "name": "Микрофон на поворотном креплении",
-    "price": 2785,
+    "price": 2000,
     "discount": 0,
     "inStock": true
   },
@@ -25,7 +25,7 @@
   },
   "product-5": {
     "name": "FIFINE AmpliGame AM8",
-    "price": 3785,
+    "price": 3000,
     "discount": 15,
     "inStock": true
   },
@@ -35,15 +35,9 @@
     "discount": 0,
     "inStock": true
   },
-  "product-666": {
-    "name": "бббб",
-    "price": 9999,
-    "discount": 0,
-    "inStock": true
-  },
   "product-7": {
     "name": "FIFINE AmpliGame A6V",
-    "price": 4785,
+    "price": 4000,
     "discount": 20,
     "inStock": true
   },
@@ -55,7 +49,7 @@
   },
   "product-9": {
     "name": "FIFINE K690",
-    "price": 5785,
+    "price": 5000,
     "discount": 10,
     "inStock": true
   }

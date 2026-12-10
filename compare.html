@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
   <script src="js/shop.js" defer></script>
+  <script src="vendor/react/react-runtime.js" defer></script>
+  <script src="js/theme-toggle.bundle.js" defer></script>
+  <script src="js/compare-page.bundle.js" defer></script>
 </head>
 <body class="storefront" id="top">
   <header class="site-header">
@@ -24,7 +27,7 @@
           <li class="nav-item"><a class="nav-link active" href="compare.html" aria-current="page">Сравнение</a></li>
           <li class="nav-item"><a class="nav-link" href="account.html">Личный кабинет</a></li>
         </ul>
-        <button class="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Переключить тему" data-theme-toggle hidden><span aria-hidden="true"></span></button>
+        <span class="theme-toggle-root" data-theme-root></span>
       </div>
     </nav>
   </header>
@@ -56,6 +59,13 @@
     </a>
   </nav>
   <main class="container shop-content" id="main">
+    <nav aria-label="Хлебные крошки">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+        <li class="breadcrumb-item"><a href="account.html">Личный кабинет</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Сравнение</li>
+      </ol>
+    </nav>
     <section class="page-intro mb-4">
       <h1 id="compare-title">Сравнение товаров</h1>
     </section>
@@ -63,55 +73,11 @@
       <p class="saved-products__empty" data-compare-empty>
         Добавьте в избранное хотя бы два микрофона. <a class="shop-link" href="catalog.html">Перейти в каталог</a>
       </p>
-      <div data-compare-ready hidden>
-        <fieldset class="compare-options">
-          <legend>Товары для сравнения</legend>
-          <div class="compare-options__list" data-compare-options></div>
-        </fieldset>
-        <p class="saved-products__empty" data-compare-insufficient hidden>Отметьте хотя бы два микрофона для сравнения.</p>
-        <div data-compare-results>
-          <nav class="compare-jump" aria-label="Разделы сравнения">
-            <a class="shop-link" href="#compare-prices">Цена и назначение</a>
-            <a class="shop-link" href="#compare-sound">Параметры звука</a>
-            <a class="shop-link" href="#compare-connection">Подключение</a>
-            <a class="shop-link" href="#compare-equipment">Управление и оснащение</a>
-          </nav>
-          <div class="compare-scroll" role="region" aria-label="Таблица сравнения микрофонов" tabindex="0">
-            <table class="compare-table" data-compare-table>
-              <caption class="visually-hidden">Характеристики выбранных микрофонов</caption>
-              <thead></thead>
-            </table>
-          </div>
-          <section class="shop-section shop-section--compact" aria-labelledby="compare-guide-title">
-            <h2 class="mb-3" id="compare-guide-title">Как выбрать между моделями</h2>
-            <div class="row row-cols-1 row-cols-lg-3 g-3">
-              <div class="col">
-                <article class="info-card">
-                  <h3>Один голос или несколько</h3>
-                  <p>Для одного ведущего начните с кардиоидной модели и говорите с её рабочей стороны. Для двух собеседников за одним столом проверьте, есть ли двунаправленный режим.</p>
-                </article>
-              </div>
-              <div class="col">
-                <article class="info-card">
-                  <h3>Компьютер или аудиоинтерфейс</h3>
-                  <p>При записи на компьютер проверьте разъём USB и комплектный кабель. Для XLR понадобятся кабель и аудиоинтерфейс или микшер с микрофонным входом.</p>
-                </article>
-              </div>
-              <div class="col">
-                <article class="info-card">
-                  <h3>Крепление и управление</h3>
-                  <p>Сверьте резьбу с вашим кронштейном. Если записываетесь в наушниках, проверьте выход для мониторинга. Для стримов пригодится быстрое отключение микрофона.</p>
-                </article>
-              </div>
-            </div>
-          </section>
-        </div>
-      </div>
     </section>
     <script type="application/json" id="compare-product-data">
 {
   "product-1": {
-    "price": 1785,
+    "price": 1000,
     "connection": "",
     "type": "",
     "description": "Подвес на настольной стойке.",
@@ -139,7 +105,7 @@
     "kit": "Подставка на фото"
   },
   "product-3": {
-    "price": 2785,
+    "price": 2000,
     "connection": "USB-C / XLR",
     "type": "Динамический",
     "description": "Регулировка наклона корпуса.",
@@ -187,7 +153,7 @@
       "Кардиоидная направленность",
       "Резьба 3/8″ и 5/8″"
     ],
-    "previousPrice": 3785,
+    "previousPrice": 3000,
     "use": "Стримы, подкасты и голосовой чат",
     "pattern": "Кардиоидная",
     "response": "50 Гц – 16 кГц",
@@ -237,7 +203,7 @@
       "Сенсорное отключение звука",
       "Регулятор усиления"
     ],
-    "previousPrice": 4785,
+    "previousPrice": 4000,
     "use": "Стримы, игры и голосовой чат",
     "pattern": "Кардиоидная",
     "response": "60 Гц – 18 кГц",
@@ -281,7 +247,7 @@
       "Прослушивание в наушниках",
       "Кнопка отключения звука"
     ],
-    "previousPrice": 5785,
+    "previousPrice": 5000,
     "use": "Один ведущий, интервью или запись звука комнаты",
     "pattern": "Четыре переключаемые диаграммы",
     "setup": "К компьютеру по USB",
@@ -331,7 +297,7 @@
                   </li>
                   <li>
                     <i class="icon icon-telephone site-footer__contact-icon" aria-hidden="true"></i>
-                    <a href="tel:+74957856842">+7 (495) 785-68-42</a>
+                    <a href="tel:+74950006842">+7 (495) 000-68-42</a>
                   </li>
                   <li>
                     <i class="icon icon-clock site-footer__contact-icon" aria-hidden="true"></i>
