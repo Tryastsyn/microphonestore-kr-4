@@ -55,7 +55,7 @@
         "data-theme-toggle": "",
         onClick: toggleTheme
       },
-      /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true" })
+      /* @__PURE__ */ React.createElement("span", { className: "theme-toggle__icon", "aria-hidden": "true" })
     );
   }
   var root = document.querySelector("[data-theme-root]");

@@ -62,7 +62,7 @@ function ThemeToggle() {
       data-theme-toggle=""
       onClick={toggleTheme}
     >
-      <span aria-hidden="true" />
+      <span className="theme-toggle__icon" aria-hidden="true" />
     </button>
   );
 }
